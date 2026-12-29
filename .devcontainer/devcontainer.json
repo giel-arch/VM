@@ -1,0 +1,23 @@
+{
+  "name": "Ubuntu KDE VM",
+  "build": {
+    "dockerfile": "Dockerfile",
+    "context": "."
+  },
+  "features": {
+    "ghcr.io/devcontainers/features/sshd:1": {
+      "version": "latest"
+    },
+    "ghcr.io/devcontainers/features/github-cli:1": {}
+  },
+  "remoteUser": "vscode",
+  "forwardPorts": [6080],
+  "portsAttributes": {
+    "6080": {
+      "label": "KDE Plasma (noVNC)",
+      "onAutoForward": "notify"
+    }
+  },
+  "postCreateCommand": "/usr/local/bin/init-desktop.sh",
+  "postStartCommand": "/usr/local/bin/start-desktop.sh"
+}
