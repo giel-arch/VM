@@ -94,5 +94,9 @@ Desktop dijalankan otomatis oleh `postStartCommand` setiap kali codespace dinyal
 - Tidak ada audio dan tidak ada akselerasi GPU (software rendering), jadi aplikasi berat seperti video HD atau LibreOffice besar mungkin terasa kurang mulus di mesin 2 core.
 - Jika butuh lebih kencang, ubah mesin ke `standardLinux32gb` (4 core, 16 GB RAM) lewat `gh cs edit -c NAMA -m standardLinux32gb` (memakai kuota 2x lebih cepat).
 - Codespace Free memiliki kuota 120 core-hours dan 15 GB storage per bulan. Mesin 2 core berarti sekitar 60 jam running per bulan.
-- Untuk menambah aplikasi lain, tambahkan nama paketnya di `.devcontainer/Dockerfile`, push, lalu rebuild codespace.
+- Untuk menambah aplikasi lain, tambahkan nama paketnya di `.devcontainer/Dockerfile`, push ke GitHub, lalu tarik perubahan di dalam codespace dan rebuild:
+  ```bash
+  gh cs ssh -c NAMA -- 'cd /workspaces/VM && git pull'
+  gh cs rebuild -c NAMA
+  ```
 - Repo ini memakai sesi X11 KDE Plasma (bukan Wayland) karena dijalankan di dalam container tanpa systemd.
