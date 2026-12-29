@@ -22,6 +22,7 @@ x_running() {
 
 kde_running() {
   pgrep -u "$USER_NAME" -f 'startplasma-x11' >/dev/null 2>&1 \
+    && pgrep -u "$USER_NAME" -x kwin_x11 >/dev/null 2>&1 \
     && pgrep -u "$USER_NAME" -x plasmashell >/dev/null 2>&1
 }
 
@@ -31,7 +32,7 @@ novnc_running() {
 
 status_desktop() {
   echo "Xtigervnc :${DISPLAY_NUM} (127.0.0.1:${VNC_PORT}) : $(x_running && echo running || echo stopped)"
-  echo "KDE Plasma (startplasma-x11 + plasmashell)  : $(kde_running && echo running || echo stopped)"
+  echo "KDE Plasma (startplasma-x11 + kwin_x11 + plasmashell) : $(kde_running && echo running || echo stopped)"
   echo "noVNC / websockify (0.0.0.0:${WEB_PORT})    : $(novnc_running && echo running || echo stopped)"
 }
 

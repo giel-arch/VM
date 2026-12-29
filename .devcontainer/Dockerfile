@@ -7,7 +7,8 @@ ENV DEBIAN_FRONTEND=noninteractive \
 # KDE Plasma (X11) + aplikasi harian + remote control server (TigerVNC + noVNC)
 RUN apt-get update && apt-get install -y --no-install-recommends \
       ca-certificates curl wget gnupg \
-      kde-plasma-desktop kde-config-screenlocker polkit-kde-agent-1 \
+      kde-plasma-desktop plasma-session-x11 kwin-x11 \
+      kde-config-screenlocker polkit-kde-agent-1 \
       libkf6config-bin \
       dolphin konsole kate ark gwenview okular kcalc kde-spectacle \
       breeze-icon-theme fonts-noto-core fonts-noto-color-emoji fonts-dejavu-core fonts-liberation \
